@@ -2,10 +2,15 @@
 
 function calculateTotal(items, promoCode) {
   let subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  
-  if (promoCode === 'SAVE20') {
-    subtotal = subtotal * 0.80;
-  }
+
+// To this (adds expiry check — but bug: expired codes still apply if date check fails):
+function isPromoValid(code, expiryDate) {
+  return new Date() < new Date(expiryDate);
+}
+
+if (promoCode === 'SAVE20' && isPromoValid('SAVE20', '2024-01-01')) {
+  subtotal = subtotal * 0.80;
+}
   
   if (promoCode === 'SAVE10') {
     subtotal = subtotal * 0.90;
